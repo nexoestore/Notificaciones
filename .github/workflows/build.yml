@@ -11,9 +11,13 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Descomprimir proyecto
+      - name: Buscar y descomprimir proyecto
         run: |
-          unzip NexoSuscripciones_v4_icono_notificaciones_cloudbuild_sin_pc.zip -d proyecto
+          ZIP_FILE=$(find . -maxdepth 1 -type f -name "*.zip" | head -1)
+          echo "ZIP encontrado: $ZIP_FILE"
+          test -n "$ZIP_FILE"
+          mkdir -p proyecto
+          unzip "$ZIP_FILE" -d proyecto
 
       - name: Configurar Java 17
         uses: actions/setup-java@v4
